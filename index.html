@@ -3,95 +3,494 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f9ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>25K CLUB</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
+    :root {
+      --blue: #3479d5;
+      --blue-dark: #205da9;
+      --blue-light: #eaf3ff;
+      --ink: #172b46;
+      --muted: #8291a6;
+      --line: #e8eef6;
+      --white: #ffffff;
+      --bg: #f5f8fd;
+    }
+
     * { box-sizing: border-box; }
+
     body {
-      margin: 0; padding: 24px 16px 40px;
-      background: #f7faff; color: #172b46;
+      margin: 0;
+      padding: 0 0 40px;
+      background: var(--bg);
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 650px; margin: auto; }
-    header { text-align: center; padding: 22px 0 28px; }
-    .logo { font-size: 13px; font-weight: 800; letter-spacing: 4px; color: #3479d5; }
-    h1 { font-size: 38px; margin: 12px 0 6px; letter-spacing: -1.5px; }
-    .subtitle { color: #718198; margin: 0; }
-    .panel, .swimmer, .session {
-      background: white; border: 1px solid #e6edf6;
-      border-radius: 20px; padding: 20px; margin-bottom: 14px;
-      box-shadow: 0 5px 20px #17365d08;
+
+    main {
+      max-width: 620px;
+      margin: auto;
+      padding: 20px 17px 35px;
     }
-    h2 { font-size: 18px; margin: 0 0 16px; }
-    label { display: block; font-size: 13px; color: #64758c; margin: 12px 0 6px; }
+
+    button, input { font: inherit; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 2px 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 850;
+      box-shadow: 0 5px 13px #3479d533;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: 1.8px;
+    }
+
+    .brand-caption {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: .8px;
+    }
+
+    .logout {
+      border: 1px solid var(--line);
+      background: white;
+      color: #64758c;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #3479d5, #205da9);
+      color: white;
+      border-radius: 25px;
+      padding: 25px 23px;
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px #3479d526;
+    }
+
+    .hero::after {
+      content: "25";
+      position: absolute;
+      right: -5px;
+      bottom: -34px;
+      font-size: 130px;
+      line-height: 1;
+      font-weight: 900;
+      color: #ffffff12;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #dceaff;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin: 12px 0 7px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e3efff;
+      font-size: 13px;
+    }
+
+    .month-pill {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 12px;
+      border-radius: 30px;
+      background: #ffffff20;
+      color: white;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .7px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin: 27px 3px 13px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.4px;
+    }
+
+    .section-heading span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .swimmer {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 19px;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 18px #17365d08;
+    }
+
+    .swimmer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .swimmer-name {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .percent {
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .distance {
+      margin-top: 15px;
+      font-size: 29px;
+      font-weight: 850;
+      letter-spacing: -1px;
+      color: var(--blue);
+    }
+
+    .distance span {
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .track {
+      height: 11px;
+      border-radius: 20px;
+      background: #edf2f9;
+      overflow: hidden;
+      margin: 13px 0 9px;
+    }
+
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, #5a9aee, #3479d5);
+      border-radius: 20px;
+      transition: width .4s ease;
+    }
+
+    .remaining {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pending {
+      background: #fff;
+      border: 1px dashed #cbd9eb;
+      border-radius: 19px;
+      padding: 17px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pending-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: #f0f5fc;
+      color: #7d9bc1;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+
+    .pending strong {
+      font-size: 14px;
+    }
+
+    .pending p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .form-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 5px 18px #17365d08;
+    }
+
+    .form-intro {
+      color: var(--muted);
+      font-size: 12px;
+      margin: -7px 0 16px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #63758d;
+      margin: 14px 0 7px;
+    }
+
     input {
-      width: 100%; padding: 13px; border: 1px solid #dce5f0;
-      border-radius: 11px; font-size: 16px; background: #fbfdff;
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dfe7f1;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #fbfdff;
+      color: var(--ink);
+      outline: none;
     }
-    button {
-      border: 0; border-radius: 12px; padding: 14px 18px;
-      background: #3479d5; color: white; font-size: 15px;
-      font-weight: 700; cursor: pointer; width: 100%; margin-top: 15px;
+
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #3479d51a;
     }
-    button.secondary { background: #eaf2fc; color: #3479d5; }
-    .topline { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-    .name { font-size: 19px; font-weight: 750; }
-    .km { font-size: 25px; font-weight: 800; color: #3479d5; margin-top: 12px; }
-    .muted { color: #8190a3; font-size: 13px; }
-    .track { height: 12px; background: #eaf1fa; border-radius: 20px; overflow: hidden; margin: 13px 0 8px; }
-    .bar { height: 100%; background: #3479d5; border-radius: 20px; }
-    .section-title { margin: 28px 4px 12px; font-size: 17px; }
-    .session { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; }
-    .session strong { color: #3479d5; }
+
+    .primary-button {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      background: var(--blue);
+      color: white;
+      padding: 16px;
+      margin-top: 19px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 15px #3479d52b;
+    }
+
+    .primary-button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .message {
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 12px;
+      color: #24744d;
+    }
+
+    .message.error { color: #bd4242; }
+
+    .session {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 9px;
+    }
+
+    .session-name {
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .session-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .session-distance {
+      font-size: 15px;
+      font-weight: 850;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 20px 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 10px 8px;
+      color: #9aa8b9;
+      font-size: 11px;
+      letter-spacing: .4px;
+    }
+
     #app { display: none; }
-    #message { color: #bd4242; font-size: 14px; margin-top: 12px; }
-    .small { font-size: 12px; color: #8290a2; text-align: center; margin-top: 20px; }
+
+    .login-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      padding: 23px;
+      box-shadow: 0 8px 25px #17365d0a;
+    }
+
+    .login-card h2 {
+      font-size: 20px;
+      margin: 0 0 7px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 17px;
+    }
+
+    @media (min-width: 600px) {
+      main { padding-top: 30px; }
+      .hero { padding: 32px; }
+    }
   </style>
 </head>
+
 <body>
 <main>
-  <header>
-    <div class="logo">EL RETO DE NATACIÓN</div>
-    <h1>25K CLUB</h1>
-    <p class="subtitle">Un mes. Dos nadadoras. 25 kilómetros.</p>
-  </header>
 
-  <section class="panel" id="login">
-    <h2>Entrar en nuestro club</h2>
-    <label for="email">Correo electrónico</label>
-    <input id="email" type="email" autocomplete="username" placeholder="Tu correo">
-    <label for="password">Contraseña</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña">
-    <button id="loginButton">Entrar</button>
-    <div id="message"></div>
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">25</div>
+      <div>
+        <div class="brand-name">25K CLUB</div>
+        <div class="brand-caption">NADAR · SUMAR · COMPARTIR</div>
+      </div>
+    </div>
+    <button class="logout" id="logout" style="display:none">Salir</button>
+  </div>
+
+  <section id="login">
+    <div class="hero">
+      <div class="hero-tag">EL RETO DE NATACIÓN</div>
+      <h1>Un mes.<br>Dos nadadoras.</h1>
+      <p>25 kilómetros cada una. Cada brazada cuenta.</p>
+      <div class="month-pill">25 KM · OBJETIVO INDIVIDUAL</div>
+    </div>
+
+    <div class="login-card">
+      <h2>¡Bienvenida al club!</h2>
+      <p>Entra para consultar el progreso y registrar tus entrenamientos.</p>
+
+      <label for="email">Correo electrónico</label>
+      <input id="email" type="email" autocomplete="username" placeholder="Tu correo">
+
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+
+      <button class="primary-button" id="loginButton">Entrar en 25K CLUB</button>
+      <div id="message" class="message error"></div>
+    </div>
   </section>
 
   <section id="app">
-    <div class="topline">
-      <span class="muted" id="monthLabel"></span>
-      <button class="secondary" id="logout" style="width:auto;margin:0;padding:10px 14px">Salir</button>
+
+    <div class="hero">
+      <div class="hero-tag">NUESTRO RETO</div>
+      <h1>25 kilómetros.<br>¿Vamos a por ellos?</h1>
+      <p>Dos nadadoras, un objetivo compartido.</p>
+      <div class="month-pill" id="monthLabel"></div>
     </div>
 
-    <h2 class="section-title">Nuestro reto · 2027</h2>
+    <div class="section-heading">
+      <h2>Nuestro progreso</h2>
+      <span>Objetivo: 25 km cada una</span>
+    </div>
+
     <div id="swimmers"></div>
 
-    <h2 class="section-title">Añadir entrenamiento</h2>
-    <section class="panel">
-      <label for="swimDate">Fecha</label>
+    <div class="section-heading">
+      <h2>+ Añadir entrenamiento</h2>
+      <span>Tu próxima brazada cuenta</span>
+    </div>
+
+    <section class="form-card">
+      <p class="form-intro">Registra la distancia de tu sesión y actualizaremos el progreso del club.</p>
+
+      <label for="swimDate">Fecha del entrenamiento</label>
       <input id="swimDate" type="date">
-      <label for="distance">Distancia (metros)</label>
-      <input id="distance" type="number" min="1" step="1" placeholder="Ej. 2000">
+
+      <label for="distance">Distancia nadada (metros)</label>
+      <input id="distance" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 2000">
+
       <label for="duration">Duración en minutos (opcional)</label>
-      <input id="duration" type="number" min="1" step="1" placeholder="Ej. 45">
-      <button id="saveButton">Guardar entrenamiento</button>
-      <div id="saveMessage"></div>
+      <input id="duration" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 45">
+
+      <button class="primary-button" id="saveButton">Guardar entrenamiento 💙</button>
+      <div id="saveMessage" class="message"></div>
     </section>
 
-    <h2 class="section-title">Últimos entrenamientos</h2>
-    <div id="sessions"><p class="muted">Todavía no hay entrenamientos.</p></div>
+    <div class="section-heading">
+      <h2>Últimos entrenamientos</h2>
+      <span>Actividad del club</span>
+    </div>
+
+    <div id="sessions">
+      <p class="empty">Todavía no hay entrenamientos.</p>
+    </div>
+
   </section>
-  <p class="small">Cada brazada cuenta. 🏊‍♀️</p>
+
+  <div class="footer">HECHO PARA NADAR JUNTAS · 25K CLUB 🏊‍♀️</div>
 </main>
 
 <script>
@@ -104,36 +503,50 @@ let mySwimmer = null;
 let swimmers = [];
 
 const $ = id => document.getElementById(id);
-const today = new Date();
-const dateString = d => {
+
+function dateString(d) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
-};
-$("swimDate").value = dateString(today);
+}
+
+$("swimDate").value = dateString(new Date());
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   }[c]));
 }
 
 function monthRange() {
-  const y = today.getFullYear();
-  const m = today.getMonth();
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = now.getMonth();
   const start = `${y}-${String(m + 1).padStart(2, "0")}-01`;
   const next = new Date(y, m + 1, 1);
   return { start, end: dateString(next) };
 }
 
+function monthName() {
+  return new Date().toLocaleDateString("es-ES", {
+    month: "long",
+    year: "numeric"
+  });
+}
+
 async function showApp() {
   $("login").style.display = "none";
   $("app").style.display = "block";
+  $("logout").style.display = "block";
   $("message").textContent = "";
-  $("monthLabel").textContent = today.toLocaleDateString("es-ES", {
-    month: "long", year: "numeric"
-  });
+  $("monthLabel").textContent = monthName().toUpperCase();
+
+  $("swimmers").innerHTML = "<p class='empty'>Cargando el progreso...</p>";
 
   const { data: profiles, error } = await db
     .from("swimmers")
@@ -141,7 +554,8 @@ async function showApp() {
     .order("created_at");
 
   if (error) {
-    $("swimmers").innerHTML = `<p class="muted">No se han podido cargar los perfiles: ${escapeHTML(error.message)}</p>`;
+    $("swimmers").innerHTML =
+      `<p class="empty">No se han podido cargar los perfiles: ${escapeHTML(error.message)}</p>`;
     return;
   }
 
@@ -149,12 +563,15 @@ async function showApp() {
   mySwimmer = swimmers.find(s => s.user_id === currentUser.id);
 
   const ids = swimmers.map(s => s.id);
+
   if (!ids.length) {
-    $("swimmers").innerHTML = "<p class='muted'>Todavía no hay nadadoras en el club.</p>";
+    $("swimmers").innerHTML =
+      "<p class='empty'>Todavía no hay nadadoras en el club.</p>";
     return;
   }
 
   const { start, end } = monthRange();
+
   const { data: monthSessions, error: sessionError } = await db
     .from("swim_sessions")
     .select("swimmer_id,distance_m")
@@ -163,27 +580,52 @@ async function showApp() {
     .lt("swim_date", end);
 
   if (sessionError) {
-    $("swimmers").innerHTML = `<p class="muted">Error al cargar entrenamientos: ${escapeHTML(sessionError.message)}</p>`;
+    $("swimmers").innerHTML =
+      `<p class="empty">Error al cargar entrenamientos: ${escapeHTML(sessionError.message)}</p>`;
     return;
   }
 
   $("swimmers").innerHTML = swimmers.map(s => {
     const metres = (monthSessions || [])
       .filter(x => x.swimmer_id === s.id)
-      .reduce((sum, x) => sum + x.distance_m, 0);
+      .reduce((sum, x) => sum + Number(x.distance_m || 0), 0);
+
     const km = metres / 1000;
     const percent = Math.min(100, km / 25 * 100);
+    const remaining = Math.max(0, 25 - km);
+
     return `
       <article class="swimmer">
-        <div class="topline">
-          <span class="name">${escapeHTML(s.display_name)}</span>
-          <span class="muted">${percent.toFixed(0)}%</span>
+        <div class="swimmer-top">
+          <span class="swimmer-name">${escapeHTML(s.display_name)}</span>
+          <span class="percent">${percent.toFixed(0)}%</span>
         </div>
-        <div class="km">${km.toFixed(2)} <span class="muted">/ 25 km</span></div>
-        <div class="track"><div class="bar" style="width:${percent}%"></div></div>
-        <div class="muted">${Math.max(0, 25 - km).toFixed(2)} km para alcanzar el objetivo</div>
+
+        <div class="distance">
+          ${km.toFixed(2).replace(".", ",")}
+          <span>/ 25 km</span>
+        </div>
+
+        <div class="track">
+          <div class="bar" style="width:${percent}%"></div>
+        </div>
+
+        <div class="remaining">
+          ${remaining.toFixed(2).replace(".", ",")} km para alcanzar el objetivo
+        </div>
       </article>`;
   }).join("");
+
+  if (!swimmers.some(s => s.display_name.toLowerCase() === "ainhoa")) {
+    $("swimmers").innerHTML += `
+      <div class="pending">
+        <div class="pending-icon">+</div>
+        <div>
+          <strong>Ainhoa</strong>
+          <p>Pendiente de incorporarse al club 💙</p>
+        </div>
+      </div>`;
+  }
 
   const { data: recent, error: recentError } = await db
     .from("swim_sessions")
@@ -193,34 +635,66 @@ async function showApp() {
     .limit(10);
 
   if (recentError) {
-    $("sessions").innerHTML = `<p class="muted">${escapeHTML(recentError.message)}</p>`;
+    $("sessions").innerHTML =
+      `<p class="empty">${escapeHTML(recentError.message)}</p>`;
     return;
   }
 
   $("sessions").innerHTML = recent.length ? recent.map(s => {
     const swimmer = swimmers.find(p => p.id === s.swimmer_id);
-    const date = new Date(s.swim_date + "T12:00:00").toLocaleDateString("es-ES");
-    return `<article class="session">
-      <div><b>${escapeHTML(swimmer?.display_name || "Nadadora")}</b><div class="muted">${date}</div></div>
-      <strong>${(s.distance_m / 1000).toFixed(2)} km</strong>
-    </article>`;
-  }).join("") : "<p class='muted'>Todavía no hay entrenamientos registrados.</p>";
+    const date = new Date(s.swim_date + "T12:00:00")
+      .toLocaleDateString("es-ES", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+
+    return `
+      <article class="session">
+        <div>
+          <div class="session-name">${escapeHTML(swimmer?.display_name || "Nadadora")}</div>
+          <div class="session-date">${date}</div>
+        </div>
+        <div class="session-distance">${(s.distance_m / 1000).toFixed(2)} km</div>
+      </article>`;
+  }).join("") : "<p class='empty'>Todavía no hay entrenamientos registrados.</p>";
 }
 
 async function signIn() {
   $("message").textContent = "";
+  $("message").className = "message error";
+
   const email = $("email").value.trim();
   const password = $("password").value;
-  const { data, error } = await db.auth.signInWithPassword({ email, password });
-  if (error) {
-    $("message").textContent = "No se ha podido iniciar sesión. Comprueba el correo y la contraseña.";
+
+  if (!email || !password) {
+    $("message").textContent = "Introduce tu correo y contraseña.";
     return;
   }
+
+  $("loginButton").disabled = true;
+  $("loginButton").textContent = "Entrando...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  $("loginButton").disabled = false;
+  $("loginButton").textContent = "Entrar en 25K CLUB";
+
+  if (error) {
+    $("message").textContent =
+      "No se ha podido iniciar sesión. Comprueba el correo y la contraseña.";
+    return;
+  }
+
   currentUser = data.user;
   await showApp();
 }
 
 $("loginButton").addEventListener("click", signIn);
+
 $("password").addEventListener("keydown", e => {
   if (e.key === "Enter") signIn();
 });
@@ -229,23 +703,44 @@ $("logout").addEventListener("click", async () => {
   await db.auth.signOut();
   currentUser = null;
   mySwimmer = null;
+  swimmers = [];
+
   $("app").style.display = "none";
   $("login").style.display = "block";
+  $("logout").style.display = "none";
 });
 
 $("saveButton").addEventListener("click", async () => {
   $("saveMessage").textContent = "";
+  $("saveMessage").className = "message";
+
   if (!mySwimmer) {
-    $("saveMessage").textContent = "No encuentro tu perfil de nadadora en el club.";
+    $("saveMessage").textContent =
+      "No encuentro tu perfil de nadadora en el club.";
+    $("saveMessage").classList.add("error");
     return;
   }
+
   const swimDate = $("swimDate").value;
   const distance = Number($("distance").value);
   const minutes = Number($("duration").value);
+
   if (!swimDate || !Number.isInteger(distance) || distance <= 0) {
-    $("saveMessage").textContent = "Introduce una fecha y una distancia válida en metros.";
+    $("saveMessage").textContent =
+      "Introduce una fecha y una distancia válida en metros.";
+    $("saveMessage").classList.add("error");
     return;
   }
+
+  if ($("duration").value && (!Number.isInteger(minutes) || minutes <= 0)) {
+    $("saveMessage").textContent =
+      "Introduce una duración válida en minutos o déjala vacía.";
+    $("saveMessage").classList.add("error");
+    return;
+  }
+
+  $("saveButton").disabled = true;
+  $("saveButton").textContent = "Guardando...";
 
   const { error } = await db.from("swim_sessions").insert({
     swimmer_id: mySwimmer.id,
@@ -255,24 +750,37 @@ $("saveButton").addEventListener("click", async () => {
     source: "manual"
   });
 
+  $("saveButton").disabled = false;
+  $("saveButton").textContent = "Guardar entrenamiento 💙";
+
   if (error) {
-    $("saveMessage").textContent = "No se ha podido guardar: " + error.message;
+    $("saveMessage").textContent =
+      "No se ha podido guardar: " + error.message;
+    $("saveMessage").classList.add("error");
     return;
   }
 
   $("distance").value = "";
   $("duration").value = "";
-  $("saveMessage").textContent = "¡Entrenamiento guardado! 💙";
+  $("saveMessage").textContent = "¡Entrenamiento guardado! Cada brazada cuenta 💙";
+
   await showApp();
 });
 
 async function start() {
-  const { data } = await db.auth.getSession();
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    $("message").textContent = "No se ha podido recuperar la sesión.";
+    return;
+  }
+
   if (data.session) {
     currentUser = data.session.user;
     await showApp();
   }
 }
+
 start();
 </script>
 </body>
